@@ -1,0 +1,85 @@
+server:
+  port: 15010
+
+env:
+  isDEV: ${whatmin.env}
+
+spring:
+  profiles:
+    #运行的环境
+    active: test
+  application:
+    name: whatmin-blog-front
+  datasource:
+    url: ${whatmin.pgsql.host}
+    username: ${whatmin.pgsql.user}
+    password: ${whatmin.pgsql.password}
+    hikari:
+      minimum-idle: 5
+      idle-timeout: 30000
+      maximum-pool-size: 40
+      max-lifetime: 1800000
+      validation-timeout: 5000
+  data:
+    redis:
+      # Redis服务器地址
+      host: ${whatmin.redis.host}
+      # Redis服务器端口号
+      port: ${whatmin.redis.port}
+      # 使用的数据库索引，默认是0
+      database: 0
+      # 连接超时时间
+      timeout: 1800000
+      # 设置密码
+      password: ${whatmin.redis.password}
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    org.springframework.web: INFO
+    com.github.binarywang.demo.wx.mp: DEBUG
+    me.chanjar.weixin: DEBUG
+
+############## Sa-Token 配置 (文档: https://sa-token.cc) ##############
+sa-token:
+  token-prefix: Bearer
+  cookie-auto-fill-prefix: false
+  # token 名称（同时也是 cookie 名称）
+  token-name: Authorization
+  # token 有效期（单位：秒） 默认30天，-1 代表永久有效
+  timeout: 2592000
+  # token 最低活跃频率（单位：秒），如果 token 超过此时间没有访问系统就会被冻结，默认-1 代表不限制，永不冻结
+  active-timeout: 3600
+  # 是否允许同一账号多地同时登录 （为 true 时允许一起登录, 为 false 时新登录挤掉旧登录）
+  is-concurrent: true
+  # 在多人登录同一账号时，是否共用一个 token （为 true 时所有登录共用一个 token, 为 false 时每次登录新建一个 token）
+  is-share: false
+  # token 风格（默认可取值：uuid、simple-uuid、random-32、random-64、random-128、tik）
+  token-style: random-128
+  jwt-secret-key: ${whatmin.jwt.secret}
+  # 是否输出操作日志
+  is-log: true
+  # 配置 Sa-Token 单独使用的Redis连接（此处需要和 SSO-Server 端连接同一个 Redis）
+  # 注：使用 alone-redis 需要在 pom.xml 引入 sa-token-alone-redis 依赖
+#  springboot3使用有问题
+#  alone-redis:
+#    # Redis数据库索引
+#    database: 8
+#    # Redis服务器地址
+#    host: ${whatmin.redis.host}
+#    # Redis服务器端口号
+#    port: ${whatmin.redis.port}
+#    # Redis服务器连接密码（默认为空）
+#    password: ${whatmin.redis.password}
+#    # 连接超时时间
+#    timeout: 10s
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  access-key: root
+  secret-key: 123456

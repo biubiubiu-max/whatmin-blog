@@ -1,0 +1,29 @@
+package com.whatmin.front.controller;
+
+
+import com.whatmin.front.domain.vo.ArticlePreview;
+import com.whatmin.front.service.impl.ArticleServiceImpl;
+import com.whatmin.tools.commons.common.R;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/public/article")
+public class ArticleController {
+
+    private final ArticleServiceImpl articleService;
+
+    public ArticleController(ArticleServiceImpl articleService) {
+        this.articleService = articleService;
+    }
+
+    @GetMapping("/all")
+    public R<List<ArticlePreview>> getArticleListByPage(@RequestParam Integer page, @RequestParam Integer pageSize) {
+        List<ArticlePreview> articleList = articleService.getArticleListByPage(page, pageSize);
+        return R.ok(articleList);
+    }
+}

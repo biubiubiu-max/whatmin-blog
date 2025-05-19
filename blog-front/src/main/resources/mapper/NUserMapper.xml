@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whatmin.front.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.whatmin.front.domain.entity.User">
+        <id property="id" column="id"/>
+        <result property="nickname" column="nickname"/>
+        <result property="email" column="email"/>
+        <result property="password" column="password"/>
+        <result property="avatar" column="avatar"/>
+        <result property="isActive" column="is_active"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="oauthProvider" column="oauth_provider"/>
+        <result property="oauthId" column="oauth_id"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        ,nickname,email,password,avatar,is_active,
+        created_at,updated_at,deleted_at,oauth_provider,oauth_id
+    </sql>
+
+    <!-- 通过邮箱查询用户 -->
+    <select id="getUserByUserEmail" resultType="com.whatmin.front.domain.entity.User">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM user
+        WHERE email = #{userEmail}
+    </select>
+
+    <!-- 通过 OAuth 提供商和 OAuth 用户 ID 查询用户 -->
+    <select id="getUserByOAuthProviderAndId" resultType="com.whatmin.front.domain.entity.User">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM user
+        WHERE oauth_provider = #{oauthProvider}
+        AND oauth_id = #{oauthUserId}
+    </select>
+</mapper>
