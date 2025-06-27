@@ -28,7 +28,7 @@
     <select id="getUserByUserEmail" resultType="com.whatmin.front.domain.entity.User">
         SELECT
         <include refid="Base_Column_List"/>
-        FROM user
+        FROM n_user
         WHERE email = #{userEmail}
     </select>
 
@@ -36,7 +36,7 @@
     <select id="getUserByOAuthProviderAndId" resultType="com.whatmin.front.domain.entity.User">
         SELECT
         <include refid="Base_Column_List"/>
-        FROM user
+        FROM n_user
         WHERE oauth_provider = #{oauthProvider}
         AND oauth_id = #{oauthUserId}
     </select>

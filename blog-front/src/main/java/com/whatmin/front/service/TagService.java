@@ -3,6 +3,8 @@ package com.whatmin.front.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.whatmin.front.domain.entity.Tag;
 
+import java.util.List;
+
 /**
 * @author sunjianfeng
 * @description 针对表【n_tag】的数据库操作Service
@@ -10,5 +12,5 @@ import com.whatmin.front.domain.entity.Tag;
 */
 public interface TagService extends IService<Tag> {
 
-    String[] getTagNamesByArticleId(Long articleId);
+    List<String> getTagNamesByArticleId(Long articleId);
 }

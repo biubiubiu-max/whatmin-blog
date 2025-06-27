@@ -94,7 +94,6 @@ public class ControllerAdviceHandler {
     }
 
 
-
     @ExceptionHandler(value = BadSqlGrammarException.class)
     public R<?> errorHandler(BadSqlGrammarException e) {
         // e.printStackTrace();

@@ -4,13 +4,48 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.whatmin.front.mapper.ArticleTagMapper">
 
+    <!-- 原有配置 -->
     <resultMap id="BaseResultMap" type="com.whatmin.front.domain.entity.ArticleTag">
-            <id property="id" column="id" />
-            <result property="articleId" column="article_id" />
-            <result property="tagId" column="tag_id" />
+        <id property="id" column="id"/>
+        <result property="articleId" column="article_id"/>
+        <result property="tagId" column="tag_id"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,article_id,tag_id
+        id
+        ,article_id,tag_id
     </sql>
+
+    <!-- 新增 SQL 配置 -->
+    <!-- 统计指定 tagId 的文章数量 -->
+    <select id="countArticlesByTagId" resultType="int">
+        SELECT COUNT(*)
+        FROM n_article_tag
+        WHERE tag_id = #{tagId}
+    </select>
+
+    <!-- 根据 articleId 查询标签名称 -->
+    <select id="getTagNamesByArticleId" resultType="string">
+        SELECT t.name
+        FROM n_tag t
+                 JOIN n_article_tag at
+        ON t.id = at.tag_id
+        WHERE at.article_id = #{articleId}
+    </select>
+
+    <!-- 批量查询文章标签 (修正版) -->
+    <select id="batchSelectByArticleIds" resultType="com.whatmin.front.domain.dto.ArticleTagBatchDTO">
+        SELECT
+        at.article_id AS articleId,
+        t.name AS tagName
+        FROM
+        n_article_tag at
+        INNER JOIN
+        n_tag t ON at.tag_id = t.id
+        WHERE
+        at.article_id IN
+        <foreach collection="articleIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
 </mapper>

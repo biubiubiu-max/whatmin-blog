@@ -2,6 +2,7 @@ package com.whatmin.front.domain.vo;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -9,6 +10,7 @@ import java.time.format.DateTimeFormatter;
 /**
  * @author jf.sun
  */
+@Slf4j
 @Data
 public class ArticlePreview {
     private String id;
@@ -81,22 +83,23 @@ public class ArticlePreview {
     /**
      * 文章创建时间（发布时间，以这个为准）
      */
-    private transient LocalDateTime createdAt;
+    private LocalDateTime createdAt;
 
     /**
      * 文章更新时间
      */
-    private transient LocalDateTime updatedAt;
+    private LocalDateTime updatedAt;
 
-    @JsonProperty("createdAt")
-    public String getCreatedAt() {
-        // 格式化时间：2024-10-27 19:43:00
-        return createdAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-    }
-
-    @JsonProperty("updatedAt")
-    public String getUpdatedAt() {
-        // 格式化时间：2024-10-27 19:43:00
-        return updatedAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-    }
+    // @JsonProperty("createdAt")
+    // public String getCreatedAt() {
+    //     log.info("[createdAt] createdAt: {}", createdAt);
+    //     // 格式化时间：2024-10-27 19:43:00
+    //     return createdAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    // }
+    //
+    // @JsonProperty("updatedAt")
+    // public String getUpdatedAt() {
+    //     // 格式化时间：2024-10-27 19:43:00
+    //     return updatedAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    // }
 }

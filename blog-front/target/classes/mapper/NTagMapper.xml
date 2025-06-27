@@ -15,4 +15,6 @@
     <sql id="Base_Column_List">
         id,name,created_at,updated_at,deleted_at
     </sql>
+
+
 </mapper>
