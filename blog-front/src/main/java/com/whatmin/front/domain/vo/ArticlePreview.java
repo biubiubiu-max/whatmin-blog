@@ -79,6 +79,7 @@ public class ArticlePreview {
      * 是否置顶
      */
     private Boolean isTop;
+    private Boolean isHot;
 
     /**
      * 文章创建时间（发布时间，以这个为准）
@@ -90,16 +91,17 @@ public class ArticlePreview {
      */
     private LocalDateTime updatedAt;
 
-    // @JsonProperty("createdAt")
-    // public String getCreatedAt() {
-    //     log.info("[createdAt] createdAt: {}", createdAt);
-    //     // 格式化时间：2024-10-27 19:43:00
-    //     return createdAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-    // }
-    //
-    // @JsonProperty("updatedAt")
-    // public String getUpdatedAt() {
-    //     // 格式化时间：2024-10-27 19:43:00
-    //     return updatedAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-    // }
+    @JsonProperty("createdAt")
+    public String getCreatedAt() {
+        // 格式化时间：2024-10-27 19:43:00
+        if (createdAt == null) return "";
+        return createdAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    }
+
+    @JsonProperty("updatedAt")
+    public String getUpdatedAt() {
+        if (createdAt == null) return "";
+        // 格式化时间：2024-10-27 19:43:00
+        return updatedAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    }
 }

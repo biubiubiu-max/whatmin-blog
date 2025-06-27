@@ -37,7 +37,7 @@
     <select id="batchSelectByArticleIds" resultType="com.whatmin.front.domain.dto.ArticleTagBatchDTO">
         SELECT
         at.article_id AS articleId,
-        t.name AS tagName
+        t.name AS name
         FROM
         n_article_tag at
         INNER JOIN

@@ -5,7 +5,9 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
+import java.io.Serial;
 import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 
@@ -96,33 +98,42 @@ public class Article implements Serializable {
     /**
      *
      */
-    private Date createdAt;
+    private LocalDateTime createdAt;
 
     /**
      *
      */
-    private Date updatedAt;
+    private LocalDateTime updatedAt;
 
     /**
      *
      */
-    private Date deletedAt;
+    private LocalDateTime deletedAt;
 
     /**
      *
      */
     private Integer isTop;
 
+    public boolean getIsTop() {
+        return isTop == 1;
+    }
+
     /**
      *
      */
     private Integer isHot;
+
+    public boolean getIsHot() {
+        return isHot == 1;
+    }
 
     /**
      *
      */
     private Integer isOriginal;
 
+    @Serial
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
@@ -157,8 +168,8 @@ public class Article implements Serializable {
                 && (this.getCreatedAt() == null ? other.getCreatedAt() == null : this.getCreatedAt().equals(other.getCreatedAt()))
                 && (this.getUpdatedAt() == null ? other.getUpdatedAt() == null : this.getUpdatedAt().equals(other.getUpdatedAt()))
                 && (this.getDeletedAt() == null ? other.getDeletedAt() == null : this.getDeletedAt().equals(other.getDeletedAt()))
-                && (this.getIsTop() == null ? other.getIsTop() == null : this.getIsTop().equals(other.getIsTop()))
-                && (this.getIsHot() == null ? other.getIsHot() == null : this.getIsHot().equals(other.getIsHot()))
+                && (this.getIsTop() == other.getIsTop())
+                && (this.getIsHot() == other.getIsHot())
                 && (this.getIsOriginal() == null ? other.getIsOriginal() == null : this.getIsOriginal().equals(other.getIsOriginal()));
     }
 
@@ -185,42 +196,40 @@ public class Article implements Serializable {
         result = prime * result + ((getCreatedAt() == null) ? 0 : getCreatedAt().hashCode());
         result = prime * result + ((getUpdatedAt() == null) ? 0 : getUpdatedAt().hashCode());
         result = prime * result + ((getDeletedAt() == null) ? 0 : getDeletedAt().hashCode());
-        result = prime * result + ((getIsTop() == null) ? 0 : getIsTop().hashCode());
-        result = prime * result + ((getIsHot() == null) ? 0 : getIsHot().hashCode());
+        result = prime * result + (isTop != null ? isTop.hashCode() : 0);
+        result = prime * result + (isHot != null ? isHot.hashCode() : 0);
         result = prime * result + ((getIsOriginal() == null) ? 0 : getIsOriginal().hashCode());
         return result;
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", title=").append(title);
-        sb.append(", summary=").append(summary);
-        sb.append(", aiSummary=").append(aiSummary);
-        sb.append(", leadIn=").append(leadIn);
-        sb.append(", toc=").append(toc);
-        sb.append(", content=").append(content);
-        sb.append(", authorId=").append(authorId);
-        sb.append(", cover=").append(cover);
-        sb.append(", categoryId=").append(categoryId);
-        sb.append(", views=").append(views);
-        sb.append(", likes=").append(likes);
-        sb.append(", comments=").append(comments);
-        sb.append(", commentId=").append(commentId);
-        sb.append(", shortUrl=").append(shortUrl);
-        sb.append(", isPublished=").append(isPublished);
-        sb.append(", createdAt=").append(createdAt);
-        sb.append(", updatedAt=").append(updatedAt);
-        sb.append(", deletedAt=").append(deletedAt);
-        sb.append(", isTop=").append(isTop);
-        sb.append(", isHot=").append(isHot);
-        sb.append(", isOriginal=").append(isOriginal);
-        sb.append(", serialVersionUID=").append(serialVersionUID);
-        sb.append("]");
-        return sb.toString();
+        return getClass().getSimpleName() +
+                " [" +
+                "Hash = " + hashCode() +
+                ", id=" + id +
+                ", title=" + title +
+                ", summary=" + summary +
+                ", aiSummary=" + aiSummary +
+                ", leadIn=" + leadIn +
+                ", toc=" + toc +
+                ", content=" + content +
+                ", authorId=" + authorId +
+                ", cover=" + cover +
+                ", categoryId=" + categoryId +
+                ", views=" + views +
+                ", likes=" + likes +
+                ", comments=" + comments +
+                ", commentId=" + commentId +
+                ", shortUrl=" + shortUrl +
+                ", isPublished=" + isPublished +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
+                ", deletedAt=" + deletedAt +
+                ", isTop=" + isTop +
+                ", isHot=" + isHot +
+                ", isOriginal=" + isOriginal +
+                ", serialVersionUID=" + serialVersionUID +
+                "]";
     }
 }

@@ -53,9 +53,7 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
 
         // 并行批量加载关联数据
         CompletableFuture<Map<Long, Category>> categoryFuture = CompletableFuture.supplyAsync(() -> batchLoadCategories(articles), blogExecutor);
-
         CompletableFuture<Map<Long, User>> authorFuture = CompletableFuture.supplyAsync(() -> batchLoadAuthors(articles), blogExecutor);
-
         CompletableFuture<Map<Long, List<String>>> tagsFuture = CompletableFuture.supplyAsync(() -> articleTagServiceImpl.getTagNamesByArticleIds(articleIds), blogExecutor);
 
         // 等待所有批量查询完成
@@ -108,6 +106,7 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
     private ArticlePreview convertToPreview(Article article, Category category, User author, List<String> tags) {
         ArticlePreview preview = new ArticlePreview();
         BeanUtils.copyProperties(article, preview);
+
         preview.setId(article.getId().toString());
 
         // 填充摘要
