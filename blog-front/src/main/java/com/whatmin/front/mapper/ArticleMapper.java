@@ -16,4 +16,6 @@ public interface ArticleMapper extends BaseMapper<Article> {
     List<Article> getArticleListByPage(Integer page, Integer pageSize);
 
     List<ArticleShortLinks> getAllArticleShortLinks();
+
+    Article getArticleByShortUrl(String shortUrl);
 }

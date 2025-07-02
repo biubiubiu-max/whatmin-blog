@@ -5,43 +5,60 @@
 <mapper namespace="com.whatmin.front.mapper.ArticleMapper">
 
     <resultMap id="BaseResultMap" type="com.whatmin.front.domain.entity.Article">
-            <id property="id" column="id" />
-            <result property="title" column="title" />
-            <result property="summary" column="summary" />
-            <result property="aiSummary" column="ai_summary" />
-            <result property="leadIn" column="lead_in" />
-            <result property="toc" column="toc" />
-            <result property="content" column="content" />
-            <result property="authorId" column="author_id" />
-            <result property="cover" column="cover" />
-            <result property="categoryId" column="category_id" />
-            <result property="views" column="views" />
-            <result property="likes" column="likes" />
-            <result property="comments" column="comments" />
-            <result property="commentId" column="comment_id" />
-            <result property="shortUrl" column="short_url" />
-            <result property="isPublished" column="is_published" />
-            <result property="createdAt" column="created_at" />
-            <result property="updatedAt" column="updated_at" />
-            <result property="deletedAt" column="deleted_at" />
-            <result property="isTop" column="is_top" />
-            <result property="isHot" column="is_hot" />
-            <result property="isOriginal" column="is_original" />
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="summary" column="summary"/>
+        <result property="aiSummary" column="ai_summary"/>
+        <result property="leadIn" column="lead_in"/>
+        <result property="toc" column="toc"/>
+        <result property="content" column="content"/>
+        <result property="authorId" column="author_id"/>
+        <result property="cover" column="cover"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="views" column="views"/>
+        <result property="likes" column="likes"/>
+        <result property="comments" column="comments"/>
+        <result property="commentId" column="comment_id"/>
+        <result property="shortUrl" column="short_url"/>
+        <result property="isPublished" column="is_published"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="isTop" column="is_top"/>
+        <result property="isHot" column="is_hot"/>
+        <result property="isOriginal" column="is_original"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,title,summary,ai_summary,lead_in,toc,
-        content,author_id,cover,category_id,views,
-        likes,comments,comment_id,short_url,is_published,
-        created_at,updated_at,deleted_at,is_top,is_hot,
-        is_original
+                id, title, summary, ai_summary, lead_in, toc,
+                content, author_id, cover, category_id, views,
+                likes, comments, comment_id, short_url, is_published,
+                created_at, updated_at, deleted_at, is_top, is_hot,
+                is_original
     </sql>
 
     <select id="getArticleListByPage" resultType="com.whatmin.front.domain.entity.Article">
-        SELECT <include refid="Base_Column_List"/>
+        SELECT
+        <include refid="Base_Column_List"/>
         FROM n_article
         WHERE is_published = 1 AND deleted_at IS NULL
         ORDER BY is_top DESC, created_at DESC
         LIMIT #{pageSize} OFFSET #{page}
     </select>
+
+    <select id="getAllArticleShortLinks" resultType="com.whatmin.front.domain.vo.ArticleShortLinks">
+        SELECT * FROM (
+                          SELECT id, title, short_url, created_at
+                          FROM n_article
+                          WHERE is_published = 1
+                            AND deleted_at IS NULL
+                          ORDER BY updated_at DESC
+                              LIMIT 10
+                      ) AS sub
+        ORDER BY id;
+    </select>
+    <select id="getArticleByShortUrl" resultType="com.whatmin.front.domain.entity.Article">
+        SELECT * FROM n_article WHERE is_published = 1 and deleted_at is null and short_url = #{shortUrl}
+    </select>
+
 </mapper>

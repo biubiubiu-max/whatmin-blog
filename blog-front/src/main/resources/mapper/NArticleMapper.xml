@@ -57,5 +57,8 @@
                       ) AS sub
         ORDER BY id;
     </select>
+    <select id="getArticleByShortUrl" resultType="com.whatmin.front.domain.entity.Article">
+        SELECT * FROM n_article WHERE is_published = 1 and deleted_at is null and short_url = #{shortUrl}
+    </select>
 
 </mapper>
