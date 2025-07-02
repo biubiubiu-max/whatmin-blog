@@ -1,25 +1,24 @@
 package com.whatmin.front.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.whatmin.front.domain.dto.ArticleTagBatchDTO;
 import com.whatmin.front.domain.entity.Article;
 import com.whatmin.front.domain.entity.Category;
 import com.whatmin.front.domain.entity.User;
 import com.whatmin.front.domain.vo.ArticlePreview;
+import com.whatmin.front.domain.vo.ArticleShortLinks;
 import com.whatmin.front.mapper.ArticleMapper;
+import com.whatmin.front.mapper.ArticleTagMapper;
 import com.whatmin.front.service.ArticleService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
+
 
 @Slf4j
 @Service
@@ -28,13 +27,15 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
     private final ThreadPoolTaskExecutor blogExecutor;
     private final UserServiceImpl userService;
     private final CategoryServiceImpl categoryService;
-    private final ArticleTagServiceImpl articleTagServiceImpl;
 
-    public ArticleServiceImpl(ThreadPoolTaskExecutor blogExecutor, UserServiceImpl userService, CategoryServiceImpl categoryService, ArticleTagServiceImpl articleTagServiceImpl) {
+    private final ArticleTagMapper articleTagMapper;
+
+
+    public ArticleServiceImpl(ArticleMapper articleMapper, ArticleTagMapper articleTagMapper, ThreadPoolTaskExecutor blogExecutor, UserServiceImpl userService, CategoryServiceImpl categoryService) {
         this.blogExecutor = blogExecutor;
         this.userService = userService;
         this.categoryService = categoryService;
-        this.articleTagServiceImpl = articleTagServiceImpl;
+        this.articleTagMapper = articleTagMapper;
     }
 
     @Override
@@ -54,7 +55,7 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
         // 并行批量加载关联数据
         CompletableFuture<Map<Long, Category>> categoryFuture = CompletableFuture.supplyAsync(() -> batchLoadCategories(articles), blogExecutor);
         CompletableFuture<Map<Long, User>> authorFuture = CompletableFuture.supplyAsync(() -> batchLoadAuthors(articles), blogExecutor);
-        CompletableFuture<Map<Long, List<String>>> tagsFuture = CompletableFuture.supplyAsync(() -> articleTagServiceImpl.getTagNamesByArticleIds(articleIds), blogExecutor);
+        CompletableFuture<Map<Long, List<String>>> tagsFuture = CompletableFuture.supplyAsync(() -> getTagNamesByArticleIds(articleIds), blogExecutor);
 
         // 等待所有批量查询完成
         CompletableFuture.allOf(categoryFuture, authorFuture, tagsFuture).join();
@@ -72,6 +73,16 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
         }
 
         return previews;
+    }
+
+    /**
+     * 查询文章断链
+     *
+     * @return List<ArticleShortLinks>
+     */
+    @Override
+    public List<ArticleShortLinks> getArticleListByShortLinks() {
+        return this.baseMapper.getAllArticleShortLinks();
     }
 
     /**
@@ -169,5 +180,15 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
         } else {
             preview.setTags("");
         }
+    }
+
+    public Map<Long, List<String>> getTagNamesByArticleIds(Collection<Long> articleIds) {
+        if (articleIds == null || articleIds.isEmpty()) {
+            return Collections.emptyMap();
+        }
+
+        List<ArticleTagBatchDTO> tagList = articleTagMapper.batchSelectByArticleIds(new ArrayList<>(articleIds));
+
+        return tagList.stream().collect(Collectors.groupingBy(ArticleTagBatchDTO::getArticleId, Collectors.mapping(ArticleTagBatchDTO::getName, Collectors.toList())));
     }
 }

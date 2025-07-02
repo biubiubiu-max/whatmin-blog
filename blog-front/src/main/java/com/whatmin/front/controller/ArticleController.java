@@ -2,6 +2,7 @@ package com.whatmin.front.controller;
 
 
 import com.whatmin.front.domain.vo.ArticlePreview;
+import com.whatmin.front.domain.vo.ArticleShortLinks;
 import com.whatmin.front.service.impl.ArticleServiceImpl;
 import com.whatmin.tools.commons.common.R;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +20,16 @@ public class ArticleController {
 
     public ArticleController(ArticleServiceImpl articleService) {
         this.articleService = articleService;
+    }
+
+    /**
+     * 读取文章短链
+     * @return R<List<ArticleShortLinks>>
+     */
+    @GetMapping("/shortLinks")
+    public R<List<ArticleShortLinks>> getArticleListByShortLinks() {
+        List<ArticleShortLinks> articleList = articleService.getArticleListByShortLinks();
+        return R.ok(articleList);
     }
 
     @GetMapping("/all")

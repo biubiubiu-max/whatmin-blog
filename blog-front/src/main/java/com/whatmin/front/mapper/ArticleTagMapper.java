@@ -3,6 +3,7 @@ package com.whatmin.front.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.whatmin.front.domain.dto.ArticleTagBatchDTO;
 import com.whatmin.front.domain.entity.ArticleTag;
+import com.whatmin.front.domain.vo.ArticleShortLinks;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;

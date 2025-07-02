@@ -100,7 +100,7 @@ public class ArticlePreview {
 
     @JsonProperty("updatedAt")
     public String getUpdatedAt() {
-        if (createdAt == null) return "";
+        if (updatedAt == null) return "";
         // 格式化时间：2024-10-27 19:43:00
         return updatedAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
     }
