@@ -3,9 +3,15 @@ package com.whatmin.front.domain.vo;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import org.junit.platform.engine.TestDescriptor;
 
+import java.lang.reflect.Array;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @author jf.sun
@@ -28,7 +34,7 @@ public class ArticlePreview {
     /**
      * 作者名字
      */
-    private String authorName;
+    private String authorNickname;
 
     /**
      * 文章简介
@@ -51,6 +57,11 @@ public class ArticlePreview {
     private Integer views;
 
     /**
+     * 文章点赞量
+     */
+    private Integer likes;
+
+    /**
      * 文章分类名称
      */
     private String categoryName;
@@ -63,17 +74,32 @@ public class ArticlePreview {
     /**
      * 文章标签
      */
-    private String tags;
+    private List<String> tags;
 
-    /**
-     * 文章点赞量
-     */
-    private Integer likes;
+    @JsonProperty("tags")
+    private void getTags(String tagsStr) {
+        log.info("tagsStr: {}", tagsStr);
+        if (tagsStr == null || tagsStr.isEmpty()) {
+            this.tags = new ArrayList<>();
+            return;
+        }
+        // 去除两边的 [ 和 ]，然后按 "," 分割成数组
+        String[] tagsArray = tagsStr
+                .replaceAll("^\\[|\\]$", "")  // 去掉 []
+                .split(",");
+        this.tags = Arrays.stream(tagsArray)
+                .map(String::trim)
+                .filter(tag -> !tag.isEmpty())
+                .collect(Collectors.toList());
+    }
+
 
     /**
      * 文章评论量
      */
     private Integer comments;
+
+    private Long commentId;
 
     /**
      * 是否置顶

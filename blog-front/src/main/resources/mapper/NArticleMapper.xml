@@ -46,19 +46,137 @@
         LIMIT #{pageSize} OFFSET #{page}
     </select>
 
-    <select id="getAllArticleShortLinks" resultType="com.whatmin.front.domain.vo.ArticleShortLinks">
-        SELECT * FROM (
-                          SELECT id, title, short_url, created_at
-                          FROM n_article
-                          WHERE is_published = 1
-                            AND deleted_at IS NULL
-                          ORDER BY updated_at DESC
-                              LIMIT 10
-                      ) AS sub
-        ORDER BY id;
+    <select id="getArticleTopLikeTen" resultType="com.whatmin.front.domain.vo.ArticlePreview">
+        WITH top_liked AS (
+            SELECT
+                a.id,
+                a.title,
+                a.summary,
+                a.ai_summary,
+                a.lead_in,
+                a.toc,
+                a.content,
+                a.cover,
+                a.views,
+                a.likes,
+                a.comments,
+                a.comment_id,
+                a.short_url,
+                a.created_at,
+                a.updated_at,
+                a.is_top,
+                a.is_hot,
+                a.is_original,
+                u.nickname         AS author_nickname,
+                c.name             AS category_name,
+                COALESCE(tag_agg.tags, '{}') AS tags
+            FROM n_article a
+                     LEFT JOIN n_user u
+                               ON a.author_id   = u.id
+                     LEFT JOIN n_category c
+                               ON a.category_id = c.id
+                     LEFT JOIN LATERAL (
+                SELECT array_agg(DISTINCT t.name) AS tags
+                FROM n_article_tag at
+                         JOIN n_tag t
+                              ON at.tag_id = t.id
+                WHERE at.article_id = a.id
+                ) tag_agg ON TRUE
+            WHERE a.is_published = 1
+              AND a.deleted_at   IS NULL
+            ORDER BY a.likes DESC
+            LIMIT 10
+        )
+        SELECT *
+        FROM top_liked
+        ORDER BY updated_at DESC;
     </select>
-    <select id="getArticleByShortUrl" resultType="com.whatmin.front.domain.entity.Article">
-        SELECT * FROM n_article WHERE is_published = 1 and deleted_at is null and short_url = #{shortUrl}
+    <select id="getArticleTopViewsTen" resultType="com.whatmin.front.domain.vo.ArticlePreview">
+        WITH top_views AS (
+            SELECT
+                a.id,
+                a.title,
+                a.summary,
+                a.ai_summary,
+                a.lead_in,
+                a.toc,
+                a.content,
+                a.cover,
+                a.views,
+                a.likes,
+                a.comments,
+                a.comment_id,
+                a.short_url,
+                a.created_at,
+                a.updated_at,
+                a.is_top,
+                a.is_hot,
+                a.is_original,
+                u.nickname         AS author_nickname,
+                c.name             AS category_name,
+                COALESCE(array_to_string(tag_agg.tags), '{}') AS tags
+            FROM n_article a
+                     LEFT JOIN n_user u
+                               ON a.author_id   = u.id
+                     LEFT JOIN n_category c
+                               ON a.category_id = c.id
+                     LEFT JOIN LATERAL (
+                SELECT array_agg(DISTINCT t.name) AS tags
+                FROM n_article_tag at
+                         JOIN n_tag t
+                              ON at.tag_id = t.id
+                WHERE at.article_id = a.id
+                ) tag_agg ON TRUE
+            WHERE a.is_published = 1
+              AND a.deleted_at   IS NULL
+            ORDER BY a.views DESC
+            LIMIT 10
+        )
+        SELECT *
+        FROM top_views
+        ORDER BY updated_at DESC;
+    </select>
+    <select id="getArticleByShortUrl" resultType="com.whatmin.front.domain.vo.ArticlePreview">
+        SELECT
+            a.id,
+            a.title,
+            a.summary,
+            a.ai_summary,
+            a.lead_in,
+            a.toc,
+            a.content,
+            a.cover,
+            a.views,
+            a.likes,
+            a.comments,
+            a.comment_id,
+            a.short_url,
+            a.created_at,
+            a.updated_at,
+            a.is_top,
+            a.is_hot,
+            a.is_original,
+            u.nickname         AS author_nickname,
+            c.name             AS category_name,
+            COALESCE(tag_agg.tags, '{}') AS tags
+        FROM blog.n_article a
+                 LEFT JOIN n_user u
+                           ON a.author_id   = u.id
+                 LEFT JOIN n_category c
+                           ON a.category_id = c.id
+                 LEFT JOIN LATERAL (
+        SELECT array_agg(DISTINCT t.name) AS tags
+        FROM blog.n_article_tag at
+            JOIN n_tag t
+        ON at.tag_id = t.id
+        WHERE at.article_id = a.id
+            ) tag_agg ON TRUE
+        WHERE a.is_published = 1
+          AND a.deleted_at   IS NULL
+          AND a.short_url    = #{shortUrl}
+        ORDER BY a.updated_at DESC
+        LIMIT 1;
+
     </select>
 
 </mapper>
