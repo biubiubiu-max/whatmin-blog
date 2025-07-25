@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whatmin.front.mapper.NWebsiteInfoMapper">
+
+    <resultMap id="BaseResultMap" type="com.whatmin.front.domain.entity.NWebsiteInfo">
+            <id property="id" column="id" />
+            <result property="key" column="key" />
+            <result property="value" column="value" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,key,value,created_at,updated_at
+    </sql>
+    <update id="updateById">
+        UPDATE n_website_info SET key=#{key}, value=#{value}, created_at=#{createdAt}, updated_at=#{updatedAt} WHERE id=#{id}
+    </update>
+    <select id="selectAllWebsiteInfo" resultType="com.whatmin.front.domain.entity.NWebsiteInfo">
+        SELECT id, key, value, created_at, updated_at FROM n_website_info
+    </select>
+    <select id="selectOneByKey" resultType="com.whatmin.front.domain.entity.NWebsiteInfo">
+        SELECT id, key, value, created_at, updated_at FROM n_website_info WHERE `key` = #{key}
+    </select>
+</mapper>
