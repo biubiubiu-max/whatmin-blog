@@ -31,6 +31,17 @@ public class TagServiceImpl extends ServiceImpl<TagMapper, Tag>
     public List<String> getTagNamesByArticleId(Long articleId) {
         return articleTagMapper.getTagNamesByArticleId(articleId);
     }
+
+    @Override
+    public List<Tag> getAllTagNames() {
+        // 查询所有未被逻辑删除的标签，并按 id 升序排序
+        return list().stream()
+                .filter(tag -> !tag.isDeleted())
+                .sorted((t1, t2) -> t1.getId().compareTo(t2.getId()))  // 按 id 升序排序
+                .peek(tag -> tag.setDeletedAt(null))  // 移除逻辑删除字段信息
+                .collect(Collectors.toList());
+    }
+
 }
 
 

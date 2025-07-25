@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="generator.mapper.ADispatchMapper">
+
+    <resultMap id="BaseResultMap" type="generator.domain.ADispatch">
+            <id property="id" column="ID" />
+            <result property="dispatchid" column="DISPATCHID" />
+            <result property="pardispatchid" column="PARDISPATCHID" />
+            <result property="rwid" column="RWID" />
+            <result property="clbm" column="CLBM" />
+            <result property="clry" column="CLRY" />
+            <result property="dispatchnum" column="DISPATCHNUM" />
+            <result property="finishnum" column="FINISHNUM" />
+            <result property="rwzt" column="RWZT" />
+            <result property="isrootnode" column="ISROOTNODE" />
+            <result property="uploadnum" column="UPLOADNUM" />
+            <result property="changedept" column="CHANGEDEPT" />
+            <result property="sourcedept" column="SOURCEDEPT" />
+            <result property="needchange" column="NEEDCHANGE" />
+            <result property="delflag" column="DELFLAG" />
+            <result property="createTime" column="CREATE_TIME" />
+            <result property="updateTime" column="UPDATE_TIME" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID,DISPATCHID,PARDISPATCHID,RWID,CLBM,CLRY,
+        DISPATCHNUM,FINISHNUM,RWZT,ISROOTNODE,UPLOADNUM,
+        CHANGEDEPT,SOURCEDEPT,NEEDCHANGE,DELFLAG,CREATE_TIME,
+        UPDATE_TIME
+    </sql>
+</mapper>

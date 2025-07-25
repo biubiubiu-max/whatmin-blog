@@ -13,4 +13,6 @@ import java.util.List;
 public interface TagService extends IService<Tag> {
 
     List<String> getTagNamesByArticleId(Long articleId);
+
+    List<Tag> getAllTagNames();
 }
