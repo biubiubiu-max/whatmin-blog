@@ -114,7 +114,7 @@
                 a.is_original,
                 u.nickname         AS author_nickname,
                 c.name             AS category_name,
-                COALESCE(array_to_string(array_to_string(tag_agg.tags), ','), '') AS tags
+                COALESCE(array_to_string(tag_agg.tags), '{}') AS tags
             FROM n_article a
                      LEFT JOIN n_user u
                                ON a.author_id   = u.id
