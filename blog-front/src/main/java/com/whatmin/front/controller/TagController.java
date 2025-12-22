@@ -11,6 +11,12 @@ import com.whatmin.tools.commons.common.R;
 
 import java.util.List;
 
+/**
+ * 标签公开接口
+ *
+ * 提供标签名称列表的查询接口。
+ * 基础路径：/public/tag
+ */
 @Slf4j
 @Validated
 @RestController
@@ -22,6 +28,11 @@ public class TagController {
         this.tagService = tagService;
     }
 
+    /**
+     * 获取全部标签名称列表
+     *
+     * @return 统一响应体，包含标签列表
+     */
     @GetMapping("/names")
     public R<List<Tag>> listTagNamesApi() {
         return R.ok(tagService.getAllTagNames());

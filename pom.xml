@@ -30,7 +30,7 @@
         <mybatis-plus-boot-starter.version>3.5.6</mybatis-plus-boot-starter.version>
         <mybatis-spring.version>3.0.3</mybatis-spring.version>
 
-        <hutool.version>5.8.27</hutool.version>
+        <hutool.version>5.8.40</hutool.version>
         <jsoup.version>1.17.2</jsoup.version>
 
         <redisson-spring-boot-starter.version>3.30.0</redisson-spring-boot-starter.version>
@@ -50,6 +50,8 @@
         <redisson.version>3.46.0</redisson.version>
 
         <sa-token.version>1.43.0</sa-token.version>
+
+        <lang3.version>3.18.0</lang3.version>
     </properties>
 
     <dependencyManagement>
