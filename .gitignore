@@ -304,3 +304,5 @@ backend/src/main/resources/GeoLite2-ASN.mmdb
 backend/src/main/resources/GeoLite2-City.mmdb
 
 **/*/application-test.properties
+
+target
